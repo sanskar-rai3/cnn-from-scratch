@@ -17,7 +17,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "dense.h"
+#include "layer/dense.h"
 
 Error dense_init(Dense *dense_layer, const DenseConfig *config) {
     if (!dense_layer || !config)
