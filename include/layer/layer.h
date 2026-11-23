@@ -25,7 +25,7 @@
 
 typedef enum {
     LAYER_DENSE = 0,
-    LAYER_CONVOLUTION,
+    LAYER_CONVOLUTION2D,
     LAYER_MAXPOOL
 } LayerType;
 
