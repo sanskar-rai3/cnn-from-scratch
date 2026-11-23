@@ -36,6 +36,14 @@ Error layer_init(Layer *layer, const LayerConfig *config) {
             break;
         }
 
+        case LAYER_CONVOLUTION2D: {
+            err = conv2d_init(&layer->conv2d_layer, &config->conv2d_config);
+            if (err != ERROR_OK)
+                return err;
+
+            break;
+        }
+
         default:
             return ERROR_UNKOWN_TYPE;
     };
@@ -49,15 +57,30 @@ void layer_destroy(Layer *layer) {
             dense_destroy(&layer->dense_layer);
             break;
 
+        case LAYER_CONVOLUTION2D:
+            conv2d_destroy(&layer->conv2d_layer);
+            break;
+
         default:
     }    
 }
 
 Error layer_forward(Tensor *output, Layer *layer, const Tensor *input) {
+    if (!output || !layer || !input)
+        return ERROR_INVALID_ARG;
+
     Error err = ERROR_OK;
     switch (layer->layer_type) {
         case LAYER_DENSE: {
             err = dense_forward(output, &layer->dense_layer, input);
+            if (err != ERROR_OK)
+                return err;
+
+            break;
+        }
+
+        case LAYER_CONVOLUTION2D: {
+            err = conv2d_forward(output, &layer->conv2d_layer, input);
             if (err != ERROR_OK)
                 return err;
 
