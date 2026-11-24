@@ -36,7 +36,7 @@ Error dense_init(Dense *dense_layer, const DenseConfig *config) {
     if (err != ERROR_OK)
         goto cleanup;
 
-    err = tensor_create(&dense_layer->bias, 1, bias_shape);
+    err = tensor_create(&dense_layer->biases, 1, bias_shape);
     if (err != ERROR_OK)
         goto cleanup;
     
@@ -45,8 +45,8 @@ Error dense_init(Dense *dense_layer, const DenseConfig *config) {
     if (err != ERROR_OK)
         goto cleanup;
     
-    // Initializing bias with 0.
-    err = tensor_fill(&dense_layer->bias, 0.0f);
+    // Initializing biases with 0.
+    err = tensor_fill(&dense_layer->biases, 0.0f);
     if (err != ERROR_OK)
         goto cleanup;
 
@@ -54,14 +54,14 @@ Error dense_init(Dense *dense_layer, const DenseConfig *config) {
 
 cleanup:
     tensor_destroy(&dense_layer->weights);
-    tensor_destroy(&dense_layer->bias);
+    tensor_destroy(&dense_layer->biases);
 
     return err;
 }
 
 void dense_destroy(Dense *dense_layer) {
     tensor_destroy(&dense_layer->weights);
-    tensor_destroy(&dense_layer->bias);
+    tensor_destroy(&dense_layer->biases);
 }
 
 Error dense_forward(Tensor *output, Dense *dense_layer, const Tensor *input) {
@@ -72,7 +72,7 @@ Error dense_forward(Tensor *output, Dense *dense_layer, const Tensor *input) {
     if (err != ERROR_OK)
         return err;
 
-    err = tensor_matrix_add_row_inplace(output, &dense_layer->bias); 
+    err = tensor_matrix_add_row_inplace(output, &dense_layer->biases); 
     if (err != ERROR_OK)
         return err;
 

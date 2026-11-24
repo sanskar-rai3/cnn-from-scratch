@@ -24,7 +24,7 @@
 
 typedef struct {
     Tensor weights;
-    Tensor bias;
+    Tensor biases;
 
     usize stride;
     i32   padding;

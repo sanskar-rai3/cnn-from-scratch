@@ -41,7 +41,7 @@ Error conv2d_init(Conv2D *conv2d_layer, const Conv2DConfig *config) {
     if (err != ERROR_OK)
         goto cleanup;
 
-    err = tensor_create(&conv2d_layer->bias, 1, bias_shape);
+    err = tensor_create(&conv2d_layer->biases, 1, bias_shape);
     if (err != ERROR_OK)
         goto cleanup;
 
@@ -51,8 +51,8 @@ Error conv2d_init(Conv2D *conv2d_layer, const Conv2DConfig *config) {
     if (err != ERROR_OK)
         goto cleanup;
     
-    // Initializing bias with 0.
-    err = tensor_fill(&conv2d_layer->bias, 0.0f);
+    // Initializing biases with 0.
+    err = tensor_fill(&conv2d_layer->biases, 0.0f);
     if (err != ERROR_OK)
         goto cleanup;
 
@@ -60,12 +60,21 @@ Error conv2d_init(Conv2D *conv2d_layer, const Conv2DConfig *config) {
 
 cleanup:
     tensor_destroy(&conv2d_layer->weights);
-    tensor_destroy(&conv2d_layer->bias);
+    tensor_destroy(&conv2d_layer->biases);
 
     return err;
 }
 
 void conv2d_destroy(Conv2D *conv2d_layer) {
     tensor_destroy(&conv2d_layer->weights);
-    tensor_destroy(&conv2d_layer->bias);
+    tensor_destroy(&conv2d_layer->biases);
+}
+
+Error conv2d_forward(Tensor *output, Conv2D *conv2d_layer, const Tensor *input) {
+    if (!output || !conv2d_layer || !input)
+        return ERROR_INVALID_ARG;
+
+    
+
+    return ERROR_OK;
 }

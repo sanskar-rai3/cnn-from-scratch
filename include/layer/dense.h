@@ -25,7 +25,7 @@
 
 typedef struct {
     Tensor weights;
-    Tensor bias;
+    Tensor biases;
 } Dense;
 
 typedef struct {
