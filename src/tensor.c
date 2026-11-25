@@ -316,7 +316,7 @@ Error tensor_matrix_add_row_inplace(Tensor *t, const Tensor *row) {
     if (!tensor_is_valid(t) || !tensor_is_valid(row))
         return ERROR_INVALID_ARG;
 
-    if (t->rank != 2 || !row->rank != 1)
+    if (t->rank != 2 || row->rank != 1)
         return ERROR_INVALID_ARG;
 
     if (t->shape[1] != row->shape[0])
