@@ -23,6 +23,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include <sys/types.h>
 
 typedef int8_t  i8;
 typedef int16_t i16;
@@ -34,6 +35,7 @@ typedef uint16_t u16;
 typedef uint32_t u32;
 typedef uint64_t u64;
 
-typedef size_t usize;
+typedef size_t  usize;
+typedef ssize_t isize;
 
 #endif /* COMMON_H */
