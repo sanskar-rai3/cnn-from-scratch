@@ -27,7 +27,7 @@ typedef struct {
     Tensor biases;
 
     usize stride;
-    i32   padding;
+    isize padding;
 } Conv2D;
 
 typedef struct {
@@ -38,7 +38,7 @@ typedef struct {
     usize kernel_width;
 
     usize stride;
-    i32   padding;
+    isize padding;
 } Conv2DConfig;
 
 Error conv2d_init(Conv2D *conv2d_layer, const Conv2DConfig *config);
