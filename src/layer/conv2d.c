@@ -23,8 +23,8 @@ Error conv2d_init(Conv2D *conv2d_layer, const Conv2DConfig *config) {
     if (!conv2d_layer || !config)
         return ERROR_INVALID_ARG;
 
-    conv2d_layer->stride  = config->stride;
-    conv2d_layer->padding = config->padding;
+    // conv2d_layer->stride  = config->stride;
+    // conv2d_layer->padding = config->padding;
 
     usize weight_shape[] = {
         config->out_ch,

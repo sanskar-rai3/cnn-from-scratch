@@ -1,5 +1,5 @@
 /*
- * Conv2Dolutional Neural Network From Scratch in C
+ * Convolutional Neural Network From Scratch in C
  *
  * Copyright (C) 2026 Sanskar Rai 
  *
@@ -26,8 +26,8 @@ typedef struct {
     Tensor weights;
     Tensor biases;
 
-    usize stride;
-    isize padding;
+    // usize stride;
+    // isize padding;
 } Conv2D;
 
 typedef struct {
@@ -37,8 +37,8 @@ typedef struct {
     usize kernel_height;
     usize kernel_width;
 
-    usize stride;
-    isize padding;
+    // usize stride;
+    // isize padding;
 } Conv2DConfig;
 
 Error conv2d_init(Conv2D *conv2d_layer, const Conv2DConfig *config);
