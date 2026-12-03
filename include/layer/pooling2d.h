@@ -25,9 +25,9 @@
 #include "tensor.h"
 
 typedef enum {
-    POOL_MAX = 0,
-    POOL_AVG,
-    POOL_MIN
+    POOLING2D_MAX = 0,
+    POOLING2D_AVG,
+    POOLING2D_MIN
 } Pooling2DType;
 
 typedef struct {
