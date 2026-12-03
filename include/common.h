@@ -38,4 +38,7 @@ typedef uint64_t u64;
 typedef size_t  usize;
 typedef ssize_t isize;
 
+typedef float  f32;
+typedef double f64;
+
 #endif /* COMMON_H */
