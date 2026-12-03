@@ -40,7 +40,7 @@ static bool tensor_size(usize *size, usize rank, const usize *shape) {
         total *= shape[i];
     }
 
-    if (total > SIZE_MAX / sizeof(float))
+    if (total > SIZE_MAX / sizeof(f32))
         return false;
 
     *size = total;
@@ -141,7 +141,7 @@ Error tensor_copy(Tensor *dest, const Tensor *src) {
     return ERROR_OK;
 }
 
-Error tensor_fill(Tensor *t, float val) {
+Error tensor_fill(Tensor *t, f32 val) {
     if (!tensor_is_valid(t))
         return ERROR_INVALID_ARG;
 
@@ -151,7 +151,7 @@ Error tensor_fill(Tensor *t, float val) {
     return ERROR_OK;
 }
 
-Error tensor_get(float *val, const Tensor *t, const usize *index) {
+Error tensor_get(f32 *val, const Tensor *t, const usize *index) {
     if (!val || !tensor_is_valid(t) || !index)
         return ERROR_INVALID_ARG;
 
@@ -168,7 +168,7 @@ Error tensor_get(float *val, const Tensor *t, const usize *index) {
     return ERROR_OK;
 }
 
-Error tensor_set(Tensor *t, const usize *index, float val) {
+Error tensor_set(Tensor *t, const usize *index, f32 val) {
     if (!tensor_is_valid(t) || !index)
         return ERROR_INVALID_ARG;
 
@@ -185,11 +185,11 @@ Error tensor_set(Tensor *t, const usize *index, float val) {
     return ERROR_OK;
 }
 
-Error tensor_max(float *ret, const Tensor *t) {
+Error tensor_max(f32 *ret, const Tensor *t) {
     if (!ret || !tensor_is_valid(t))
         return ERROR_INVALID_ARG;
 
-    float max = t->data[0];
+    f32 max = t->data[0];
     for (usize i = 1; i < t->size; i++) {
         if (t->data[i] > max)
             max = t->data[i];
@@ -200,11 +200,11 @@ Error tensor_max(float *ret, const Tensor *t) {
     return ERROR_OK;
 }
 
-Error tensor_min(float *ret, const Tensor *t) {
+Error tensor_min(f32 *ret, const Tensor *t) {
     if (!ret || !tensor_is_valid(t))
         return ERROR_INVALID_ARG;
 
-    float min = t->data[0];
+    f32 min = t->data[0];
     for (usize i = 1; i < t->size; i++) {
         if (t->data[i] < min)
             min = t->data[i];
@@ -215,11 +215,11 @@ Error tensor_min(float *ret, const Tensor *t) {
     return ERROR_OK;
 }
 
-Error tensor_sum(float *ret, const Tensor *t) {
+Error tensor_sum(f32 *ret, const Tensor *t) {
     if (!ret || !tensor_is_valid(t))
         return ERROR_INVALID_ARG;
 
-    float sum = 0.0f;
+    f32 sum = 0.0f;
     for (usize i = 0; i < t->size; i++)
         sum += t->data[i];
 
@@ -251,7 +251,7 @@ Error tensor_hadamard_multiply(Tensor *result, const Tensor *a, const Tensor *b)
     return ERROR_OK;
 }
 
-Error tensor_scalar_multiply(Tensor *result, const Tensor *t, float scalar) {
+Error tensor_scalar_multiply(Tensor *result, const Tensor *t, f32 scalar) {
     if (!tensor_same_shape(result, t))
         return ERROR_INVALID_ARG;
 
@@ -282,13 +282,13 @@ Error tensor_matrix_multiply(Tensor *result, const Tensor *a, const Tensor *b) {
     Error err = ERROR_OK;
     for (usize i = 0; i < m; i++) {
         for (usize j = 0; j < p; j++) {
-            float sum = 0.0f;
+            f32 sum = 0.0f;
 
             for (usize k = 0; k < n; k++) {
                 usize a_idx[] = {i, k};
                 usize b_idx[] = {k, j};
 
-                float a_val, b_val;
+                f32 a_val, b_val;
 
                 err = tensor_get(&a_val, a, a_idx);
                 if (err != ERROR_OK)
@@ -331,7 +331,7 @@ Error tensor_matrix_add_row_inplace(Tensor *t, const Tensor *row) {
             index[1] = c;
             row_index = c;
 
-            float val, row_val;
+            f32 val, row_val;
 
             tensor_get(&val, t, index);
             tensor_get(&row_val, row, &row_index);
@@ -342,18 +342,18 @@ Error tensor_matrix_add_row_inplace(Tensor *t, const Tensor *row) {
     return ERROR_OK;
 }
 
-static float random_float(float min, float max) {
+static f32 random_float(f32 min, f32 max) {
     static bool seeded;
     if (!seeded) {
         srand((unsigned int)time(NULL));
         seeded = true;
     }
 
-    float scale = (float)rand() / (float)RAND_MAX;
+    f32 scale = (f32)rand() / (f32)RAND_MAX;
     return min + scale * (max - min);
 }
 
-Error tensor_randomize(Tensor *t, float min, float max) {
+Error tensor_randomize(Tensor *t, f32 min, f32 max) {
     if (!tensor_is_valid(t) || !isfinite(min) || !isfinite(max) || min > max)
         return ERROR_INVALID_ARG;
 
@@ -367,7 +367,7 @@ Error tensor_he_uniform(Tensor *t, usize fan_in) {
     if (!tensor_is_valid(t) || !fan_in)
         return ERROR_INVALID_ARG;
 
-    float limit = sqrtf(6.0f / (float)fan_in);
+    f32 limit = sqrtf(6.0f / (f32)fan_in);
 
     return tensor_randomize(t, -limit, limit);
 }
@@ -377,7 +377,7 @@ Error tensor_xavier_uniform(Tensor *t, usize fan_in, usize fan_out) {
         fan_in > SIZE_MAX - fan_out)
         return ERROR_INVALID_ARG;
 
-    float limit = sqrtf(6.0f / (float)(fan_in + fan_out));
+    f32 limit = sqrtf(6.0f / (f32)(fan_in + fan_out));
 
     return tensor_randomize(t, -limit, limit);
 }

@@ -21,7 +21,7 @@
 
 #include <math.h>
 
-static const float LEAKY_RELU_ALPHA = 0.01f;
+static const f32 LEAKY_RELU_ALPHA = 0.01f;
 
 static void relu_(Tensor *t) {
     for (usize i = 0; i < t->size; i++) {
@@ -48,14 +48,14 @@ static void sigmoid_(Tensor *t) {
 }
 
 static void softmax_(Tensor *t) {
-    float sum = 0;
+    f32 sum = 0;
     for (usize i = 0; i < t->size; i++) {
         t->data[i] = expf(t->data[i]);
 
         sum += t->data[i];
     }
 
-    float inv_sum = 1.0f / (sum + 1e-7f); // Avoid div by zero
+    f32 inv_sum = 1.0f / (sum + 1e-7f); // Avoid div by zero
 
     for (usize i = 0; i < t->size; i++) {
         t->data[i] *= inv_sum;

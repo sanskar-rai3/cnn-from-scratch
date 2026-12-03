@@ -94,7 +94,7 @@ Error conv2d_forward(Tensor *output, Conv2D *conv2d_layer, const Tensor *input) 
                 for (usize j = 0; j < out_width; j++) {
                     
                     usize bias_idx[] = {o};
-                    float sum;
+                    f32 sum;
                     
                     err = tensor_get(&sum, &conv2d_layer->biases, bias_idx);
                     if (err != ERROR_OK)
@@ -112,7 +112,7 @@ Error conv2d_forward(Tensor *output, Conv2D *conv2d_layer, const Tensor *input) 
                                     o, c, u, v
                                 };
 
-                                float input_val, weight_val;
+                                f32 input_val, weight_val;
 
                                 err = tensor_get(&input_val, input, input_idx);
                                 if (err != ERROR_OK)

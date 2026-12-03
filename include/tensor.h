@@ -30,29 +30,29 @@ typedef struct {
     usize *strides;
 
     usize size;
-    float *data;
+    f32 *data;
 } Tensor;
 
 Error tensor_create(Tensor *t, usize rank, const usize *shape);
 void tensor_destroy(Tensor *t);
 
 Error tensor_copy(Tensor *dest, const Tensor *src);
-Error tensor_fill(Tensor *t, float val);
+Error tensor_fill(Tensor *t, f32 val);
 
-Error tensor_get(float *val, const Tensor *t, const usize *index);
-Error tensor_set(Tensor *t, const usize *index, float val);
+Error tensor_get(f32 *val, const Tensor *t, const usize *index);
+Error tensor_set(Tensor *t, const usize *index, f32 val);
 
-Error tensor_max(float *ret, const Tensor *t);
-Error tensor_min(float *ret, const Tensor *t);
-Error tensor_sum(float *ret, const Tensor *t);
+Error tensor_max(f32 *ret, const Tensor *t);
+Error tensor_min(f32 *ret, const Tensor *t);
+Error tensor_sum(f32 *ret, const Tensor *t);
 
 Error tensor_hadamard_multiply(Tensor *result, const Tensor *a, const Tensor *b);
-Error tensor_scalar_multiply(Tensor *result, const Tensor *t, float scalar);
+Error tensor_scalar_multiply(Tensor *result, const Tensor *t, f32 scalar);
 
 Error tensor_matrix_multiply(Tensor *result, const Tensor *a, const Tensor *b);
 Error tensor_matrix_add_row_inplace(Tensor *t, const Tensor *row);
 
-Error tensor_randomize(Tensor *t, float min, float max);
+Error tensor_randomize(Tensor *t, f32 min, float max);
 Error tensor_he_uniform(Tensor *t, usize fan_in);
 Error tensor_xavier_uniform(Tensor *t, usize fan_in, usize fan_out);
 
