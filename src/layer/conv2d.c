@@ -18,6 +18,7 @@
  */
 
 #include "layer/conv2d.h"
+#include "error.h"
 
 Error conv2d_init(Conv2D *conv2d_layer, const Conv2DConfig *config) {
     if (!conv2d_layer || !config)
@@ -73,8 +74,70 @@ void conv2d_destroy(Conv2D *conv2d_layer) {
 Error conv2d_forward(Tensor *output, Conv2D *conv2d_layer, const Tensor *input) {
     if (!output || !conv2d_layer || !input)
         return ERROR_INVALID_ARG;
-
     
+    usize batch_size   = input->shape[0];
+    usize in_ch        = input->shape[1];
+    usize in_height    = input->shape[2];
+    usize in_width     = input->shape[3];
+    
+    usize out_ch = conv2d_layer->weights.shape[0];
+    usize kh     = conv2d_layer->weights.shape[2];
+    usize kw     = conv2d_layer->weights.shape[3];
+    
+    usize out_height = in_height - kh + 1;
+    usize out_width  = in_width - kw + 1;
+
+    Error err = ERROR_OK;
+    for (usize n = 0; n < batch_size; n++) {
+        for (usize o = 0; o < out_ch; o++) {
+            for (usize i = 0; i < out_height; i++) {
+                for (usize j = 0; j < out_width; j++) {
+                    
+                    usize bias_idx[] = {o};
+                    float sum;
+                    
+                    err = tensor_get(&sum, &conv2d_layer->biases, bias_idx);
+                    if (err != ERROR_OK)
+                        return err;
+                    
+                    for (usize c = 0; c < in_ch; c++) {
+                        for (usize u = 0; u < kh; u++) {
+                            for (usize v = 0; v < kw; v++) {
+                                
+                                usize input_idx[] = {
+                                    n, c, i + u, j + v
+                                };
+
+                                usize weight_idx[] = {
+                                    o, c, u, v
+                                };
+
+                                float input_val, weight_val;
+
+                                err = tensor_get(&input_val, input, input_idx);
+                                if (err != ERROR_OK)
+                                    return err;
+
+                                err = tensor_get(&weight_val, &conv2d_layer->weights, weight_idx);
+                                if (err != ERROR_OK)
+                                    return err;
+
+                                sum += input_val * weight_val;
+                            }
+                        }
+                    }                   
+
+                    usize output_idx[] = {
+                        n, o, i, j
+                    };
+
+                    err = tensor_set(output, output_idx, sum);
+                    if (err != ERROR_OK)
+                        return err;
+                }
+            }
+        }
+    }
 
     return ERROR_OK;
 }

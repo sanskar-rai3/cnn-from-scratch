@@ -23,8 +23,8 @@
 #include "tensor.h"
 
 typedef struct {
-    Tensor weights;
-    Tensor biases;
+    Tensor weights; // [out_ch, in_ch, kh, kw]
+    Tensor biases;  // [out_ch]
 
     // usize stride;
     // isize padding;
