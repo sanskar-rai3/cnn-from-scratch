@@ -18,6 +18,8 @@
  */
 
 #include "layer/layer.h"
+#include "layer/dense.h"
+#include "layer/pooling2d.h"
 
 Error layer_init(Layer *layer, const LayerConfig *config) {
     if (!layer || !config)
@@ -44,6 +46,14 @@ Error layer_init(Layer *layer, const LayerConfig *config) {
             break;
         }
 
+        case LAYER_POOLING2D: {
+            err = pooling2d_init(&layer->pooling2d_layer, &config->pooling2d_config);
+            if (err != ERROR_OK)
+                return err;
+
+            break;
+        }
+
         default:
             return ERROR_UNKOWN_TYPE;
     };
@@ -59,6 +69,10 @@ void layer_destroy(Layer *layer) {
 
         case LAYER_CONVOLUTION2D:
             conv2d_destroy(&layer->conv2d_layer);
+            break;
+
+        case LAYER_POOLING2D:
+            pooling2d_destroy(&layer->pooling2d_layer);
             break;
 
         default:
@@ -81,6 +95,14 @@ Error layer_forward(Tensor *output, Layer *layer, const Tensor *input) {
 
         case LAYER_CONVOLUTION2D: {
             err = conv2d_forward(output, &layer->conv2d_layer, input);
+            if (err != ERROR_OK)
+                return err;
+
+            break;
+        }
+
+        case LAYER_POOLING2D: {
+            err = pooling2d_forward(output, &layer->pooling2d_layer, input);
             if (err != ERROR_OK)
                 return err;
 
