@@ -71,6 +71,17 @@ void conv2d_destroy(Conv2D *conv2d_layer) {
     tensor_destroy(&conv2d_layer->biases);
 }
 
+/*
+ * A joke for absolutely no reason:
+ * 
+ * A programmer goes to buy some bread.
+ * His wife says, "And while you're there, get a carton of eggs."
+ *
+ * He never returned.
+ * 
+ * Source: Don't know but definitely not by me.
+ */
+
 Error conv2d_forward(Tensor *output, Conv2D *conv2d_layer, const Tensor *input) {
     if (!output || !conv2d_layer || !input)
         return ERROR_INVALID_ARG;
