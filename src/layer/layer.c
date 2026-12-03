@@ -62,6 +62,9 @@ Error layer_init(Layer *layer, const LayerConfig *config) {
 }
 
 void layer_destroy(Layer *layer) {
+    if (!layer)
+        return;
+    
     switch (layer->layer_type) {
         case LAYER_DENSE:
             dense_destroy(&layer->dense_layer);

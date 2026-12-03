@@ -33,5 +33,15 @@ Error pooling2d_init(Pooling2D *pooling2d_layer, const Pooling2DConfig *config) 
 }
 
 void pooling2d_destroy(Pooling2D *pooling2d_layer) {
+    if (!pooling2d_layer)
+        return;
+    
     // Nothing to deallocate yet.
+}
+
+Error pooling2d_forward(Tensor *output, Pooling2D *pooling2d_layer, const Tensor *input) {
+    if (!output || !pooling2d_layer || !input)
+        return ERROR_INVALID_ARG;
+    
+    return ERROR_OK;
 }
