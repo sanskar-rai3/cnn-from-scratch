@@ -23,7 +23,7 @@
 #include <limits.h>
 
 #define CNN_SSIZE_MAX ((ssize_t)(SIZE_MAX >> 1))
-#define CNN_SSIZE_MIN (-SSIZE_MAX - 1)
+#define CNN_SSIZE_MIN (-CNN_SSIZE_MAX - 1)
 
 #define NEG_INF CNN_SSIZE_MIN
 #define POS_INF CNN_SSIZE_MAX
@@ -47,15 +47,65 @@ void pooling2d_destroy(Pooling2D *pooling2d_layer) {
     // Nothing to deallocate yet.
 }
 
-static void pooling2d_max_(Tensor *output, const Tensor *input) {
+static Error pooling2d_max_(Tensor *output, Pooling2D *pooling2d_layer, const Tensor *input) {
+    usize batch_size = input->shape[0];
+    usize in_ch      = input->shape[1];
+    usize in_height  = input->shape[2];
+    usize in_width   = input->shape[3];
+
+    usize pooling_height = pooling2d_layer->pooling_height;
+    usize pooling_width = pooling2d_layer->pooling_width;
+    usize stride  = pooling2d_layer->stride;
+
+    usize out_height = (in_height - pooling_height) / stride + 1;
+    usize out_width  = (out_height - pooling_height) / stride + 1;
+
+    Error err = ERROR_OK;
+    for (usize n = 0; n < batch_size; n++) {
+        for (usize c = 0; c < in_ch; c++) {
+            for (usize i = 0; i < out_height; i++) {
+                for (usize j = 0; j < out_width; j++) {
+
+                    float max_value = NEG_INF;
+
+                    for (usize u = 0; u < pooling_height; u++) {
+                        for (usize v = 0; v < pooling_width; v++) {
+
+                            usize h = i * stride + u;
+                            usize w = j * stride + v;
+
+                            usize idx[] = {n, c, h, w};
+
+                            float value;
+
+                            err = tensor_get(&value, input, idx);
+                            if (err != ERROR_OK)
+                                return err;
+
+                            if (value > max_value) {
+                                max_value = value;
+                            }
+                        }
+                    }
+
+                    usize out_idx[] = {n, c, i, j};
+
+                    err = tensor_set(output, out_idx, max_value);
+                    if (err != ERROR_OK)
+                        return err;
+                }
+            }
+        }
+    }
+
+    return ERROR_OK;
+}
+
+static Error pooling2d_avg_(Tensor *output, Pooling2D *pooling2d_layer, const Tensor *input) {
     
 }
 
-static void pooling2d_avg_(Tensor *output, const Tensor *input) {
-    
-}
-
-static void pooling2d_min_(Tensor *output, const Tensor *input) {
+static Error pooling2d_min_(Tensor *output, Pooling2D *pooling2d_layer, const Tensor *input) {
     
 }
 
@@ -65,16 +115,13 @@ Error pooling2d_forward(Tensor *output, Pooling2D *pooling2d_layer, const Tensor
 
     switch (pooling2d_layer->type) {
         case POOLING2D_MAX:
-            pooling2d_max_(output, input);
-            break;
+            return pooling2d_max_(output, pooling2d_layer, input);
             
         case POOLING2D_AVG:     
-            pooling2d_avg_(output, input);
-            break;
+            return pooling2d_avg_(output, pooling2d_layer, input);
             
         case POOLING2D_MIN:     
-            pooling2d_min_(output, input);
-            break;
+            return pooling2d_min_(output, pooling2d_layer, input);
             
         default:
             return ERROR_UNKNOWN_TYPE;
