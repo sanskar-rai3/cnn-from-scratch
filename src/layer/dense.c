@@ -60,6 +60,9 @@ cleanup:
 }
 
 void dense_destroy(Dense *dense_layer) {
+    if (!dense_layer)
+        return;
+    
     tensor_destroy(&dense_layer->weights);
     tensor_destroy(&dense_layer->biases);
 }

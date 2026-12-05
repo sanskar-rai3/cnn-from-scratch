@@ -67,6 +67,9 @@ cleanup:
 }
 
 void conv2d_destroy(Conv2D *conv2d_layer) {
+    if (!conv2d_layer)
+        return;
+    
     tensor_destroy(&conv2d_layer->weights);
     tensor_destroy(&conv2d_layer->biases);
 }
