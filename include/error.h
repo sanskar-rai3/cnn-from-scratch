@@ -1,5 +1,5 @@
 /*
- * Convolutional Neural Network in C from scratch
+ * Convolutional Neural Network From Scratch in C
  *
  * Copyright (C) 2026 Sanskar Rai 
  *
