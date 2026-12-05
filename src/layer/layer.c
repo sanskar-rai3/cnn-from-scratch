@@ -55,7 +55,7 @@ Error layer_init(Layer *layer, const LayerConfig *config) {
         }
 
         default:
-            return ERROR_UNKOWN_TYPE;
+            return ERROR_UNKNOWN_TYPE;
     };
 
     return ERROR_OK;
@@ -113,7 +113,7 @@ Error layer_forward(Tensor *output, Layer *layer, const Tensor *input) {
         }
 
         default:
-            return ERROR_UNKOWN_TYPE;
+            return ERROR_UNKNOWN_TYPE;
     };
 
     return ERROR_OK;

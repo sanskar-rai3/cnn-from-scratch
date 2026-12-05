@@ -77,7 +77,7 @@ Error pooling2d_forward(Tensor *output, Pooling2D *pooling2d_layer, const Tensor
             break;
             
         default:
-            return ERROR_UNKOWN_TYPE;
+            return ERROR_UNKNOWN_TYPE;
     }
     
     return ERROR_OK;
