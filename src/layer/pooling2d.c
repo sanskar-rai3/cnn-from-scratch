@@ -39,9 +39,38 @@ void pooling2d_destroy(Pooling2D *pooling2d_layer) {
     // Nothing to deallocate yet.
 }
 
+static void pooling2d_max_(Tensor *output, const Tensor *input) {
+    
+}
+
+static void pooling2d_avg_(Tensor *output, const Tensor *input) {
+    
+}
+
+static void pooling2d_min_(Tensor *output, const Tensor *input) {
+    
+}
+
 Error pooling2d_forward(Tensor *output, Pooling2D *pooling2d_layer, const Tensor *input) {
     if (!output || !pooling2d_layer || !input)
         return ERROR_INVALID_ARG;
+
+    switch (pooling2d_layer->type) {
+        case POOLING2D_MAX:
+            pooling2d_max_(output, input);
+            break;
+            
+        case POOLING2D_AVG:     
+            pooling2d_min_(output, input);
+            break;
+            
+        case POOLING2D_MIN:     
+            pooling2d_avg_(output, input);
+            break;
+            
+        default:
+            return ERROR_UNKOWN_TYPE;
+    }
     
     return ERROR_OK;
 }
