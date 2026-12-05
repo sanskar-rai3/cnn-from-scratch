@@ -39,17 +39,17 @@ void tensor_destroy(Tensor *t);
 Error tensor_copy(Tensor *dest, const Tensor *src);
 Error tensor_fill(Tensor *t, f32 val);
 
-Error tensor_get(f32 *val, const Tensor *t, const usize *index);
+Error tensor_get(f32 *ret, const Tensor *t, const usize *index);
 Error tensor_set(Tensor *t, const usize *index, f32 val);
 
 Error tensor_max(f32 *ret, const Tensor *t);
 Error tensor_min(f32 *ret, const Tensor *t);
 Error tensor_sum(f32 *ret, const Tensor *t);
 
-Error tensor_hadamard_multiply(Tensor *result, const Tensor *a, const Tensor *b);
-Error tensor_scalar_multiply(Tensor *result, const Tensor *t, f32 scalar);
+Error tensor_hadamard_multiply(Tensor *output, const Tensor *a, const Tensor *b);
+Error tensor_scalar_multiply(Tensor *output, const Tensor *t, f32 scalar);
 
-Error tensor_matrix_multiply(Tensor *result, const Tensor *a, const Tensor *b);
+Error tensor_matrix_multiply(Tensor *output, const Tensor *a, const Tensor *b);
 Error tensor_matrix_add_row_inplace(Tensor *t, const Tensor *row);
 
 Error tensor_randomize(Tensor *t, f32 min, float max);

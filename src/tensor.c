@@ -151,8 +151,8 @@ Error tensor_fill(Tensor *t, f32 val) {
     return ERROR_OK;
 }
 
-Error tensor_get(f32 *val, const Tensor *t, const usize *index) {
-    if (!val || !tensor_is_valid(t) || !index)
+Error tensor_get(f32 *ret, const Tensor *t, const usize *index) {
+    if (!ret || !tensor_is_valid(t) || !index)
         return ERROR_INVALID_ARG;
 
     usize offset = 0;
@@ -163,7 +163,7 @@ Error tensor_get(f32 *val, const Tensor *t, const usize *index) {
         offset += index[i] * t->strides[i];
     }
 
-    *val = t->data[offset];
+    *ret = t->data[offset];
 
     return ERROR_OK;
 }
@@ -241,30 +241,30 @@ static bool tensor_same_shape(const Tensor *a, const Tensor *b) {
     return true;
 }
 
-Error tensor_hadamard_multiply(Tensor *result, const Tensor *a, const Tensor *b) {
-    if (!tensor_same_shape(a, b) || !tensor_same_shape(result, a))
+Error tensor_hadamard_multiply(Tensor *output, const Tensor *a, const Tensor *b) {
+    if (!tensor_same_shape(a, b) || !tensor_same_shape(output, a))
         return ERROR_INVALID_ARG;
 
-    for (usize i = 0; i < result->size; i++)
-        result->data[i] = a->data[i] * b->data[i];
+    for (usize i = 0; i < output->size; i++)
+        output->data[i] = a->data[i] * b->data[i];
 
     return ERROR_OK;
 }
 
-Error tensor_scalar_multiply(Tensor *result, const Tensor *t, f32 scalar) {
-    if (!tensor_same_shape(result, t))
+Error tensor_scalar_multiply(Tensor *output, const Tensor *t, f32 scalar) {
+    if (!tensor_same_shape(output, t))
         return ERROR_INVALID_ARG;
 
-    for (usize i = 0; i < result->size; i++)
-        result->data[i] = scalar * t->data[i];
+    for (usize i = 0; i < output->size; i++)
+        output->data[i] = scalar * t->data[i];
 
     return ERROR_OK;
 }
 
-Error tensor_matrix_multiply(Tensor *result, const Tensor *a, const Tensor *b) {
-    if (!tensor_is_valid(result) ||
+Error tensor_matrix_multiply(Tensor *output, const Tensor *a, const Tensor *b) {
+    if (!tensor_is_valid(output) ||
         !tensor_is_valid(a) || !tensor_is_valid(b) ||
-        a->rank != 2 || b->rank != 2 || result->rank != 2)
+        a->rank != 2 || b->rank != 2 || output->rank != 2)
         return ERROR_INVALID_ARG;
    
     // Checking the dimensions of the matrices.
@@ -275,8 +275,8 @@ Error tensor_matrix_multiply(Tensor *result, const Tensor *a, const Tensor *b) {
     usize n = a->shape[1]; 
     usize p = b->shape[1]; 
 
-    // Checking result dimensions.
-    if (result->shape[0] != m || result->shape[1] != p)
+    // Checking output dimensions.
+    if (output->shape[0] != m || output->shape[1] != p)
         return ERROR_INVALID_ARG;
 
     Error err = ERROR_OK;
@@ -301,9 +301,9 @@ Error tensor_matrix_multiply(Tensor *result, const Tensor *a, const Tensor *b) {
                 sum += a_val * b_val;
             }
 
-            usize result_idx[] = {i, j};
+            usize output_idx[] = {i, j};
 
-            err = tensor_set(result, result_idx, sum);
+            err = tensor_set(output, output_idx, sum);
             if (err != ERROR_OK)
                 return err;
         }
