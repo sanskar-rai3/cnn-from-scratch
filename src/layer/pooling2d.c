@@ -102,7 +102,57 @@ static Error pooling2d_max_(Tensor *output, Pooling2D *pooling2d_layer, const Te
 }
 
 static Error pooling2d_avg_(Tensor *output, Pooling2D *pooling2d_layer, const Tensor *input) {
-    
+    usize batch_size = input->shape[0];
+    usize in_ch      = input->shape[1];
+    usize in_height  = input->shape[2];
+    usize in_width   = input->shape[3];
+
+    usize pooling_height = pooling2d_layer->pooling_height;
+    usize pooling_width = pooling2d_layer->pooling_width;
+    usize stride  = pooling2d_layer->stride;
+
+    usize out_height = (in_height - pooling_height) / stride + 1;
+    usize out_width  = (out_height - pooling_height) / stride + 1;
+
+    Error err = ERROR_OK;
+    for (usize n = 0; n < batch_size; n++) {
+        for (usize c = 0; c < in_ch; c++) {
+            for (usize i = 0; i < out_height; i++) {
+                for (usize j = 0; j < out_width; j++) {
+
+                    float sum = 0.0f;
+                    
+                    for (usize u = 0; u < pooling_height; u++) {
+                        for (usize v = 0; v < pooling_width; v++) {
+
+                            usize h = i * stride + u;
+                            usize w = j * stride + v;
+
+                            usize idx[] = {n, c, h, w};
+
+                            float value;
+
+                            err = tensor_get(&value, input, idx);
+                            if (err != ERROR_OK)
+                                return err;
+
+                            sum += value;
+                        }
+                    }
+
+                    float avg = sum / (pooling_height * pooling_width);
+                    
+                    usize out_idx[] = {n, c, i, j};
+
+                    err = tensor_set(output, out_idx, avg);
+                    if (err != ERROR_OK)
+                        return err;
+                }
+            }
+        }
+    }
+
+    return ERROR_OK;
 }
 
 static Error pooling2d_min_(Tensor *output, Pooling2D *pooling2d_layer, const Tensor *input) {
