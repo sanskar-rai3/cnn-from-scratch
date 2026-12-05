@@ -22,20 +22,22 @@
 
 #include "layer/dense.h"
 #include "layer/conv2d.h"
+#include "layer/pooling2d.h"
 #include "activation.h"
 
 typedef enum {
     LAYER_DENSE = 0,
     LAYER_CONVOLUTION2D,
-    LAYER_MAXPOOL
+    LAYER_POOLING2D,
 } LayerType;
 
 typedef struct {
     LayerType layer_type;
 
     union {
-        Dense  dense_layer;
-        Conv2D conv2d_layer;
+        Dense     dense_layer;
+        Conv2D    conv2d_layer;
+        Pooling2D pooling2d_layer;
     };
 
     ActivationType activation_type;
@@ -45,8 +47,9 @@ typedef struct {
     LayerType layer_type;
 
     union {
-        DenseConfig  dense_config;
-        Conv2DConfig conv2d_config;
+        DenseConfig     dense_config;
+        Conv2DConfig    conv2d_config;
+        Pooling2DConfig pooling2d_config;
     };
 
     ActivationType activation_type;

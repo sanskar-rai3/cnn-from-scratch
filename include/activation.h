@@ -22,7 +22,7 @@
 
 #include "tensor.h"
 
-typedef enum ActivationType {
+typedef enum {
     ACT_NONE = 0,
     ACT_RELU,
     ACT_LEAKY_RELU,
