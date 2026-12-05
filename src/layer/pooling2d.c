@@ -52,7 +52,7 @@ static Error pooling2d_max_(Tensor *output, Pooling2D *pooling2d_layer, const Te
     usize stride  = pooling2d_layer->stride;
 
     usize out_height = (in_height - pooling_height) / stride + 1;
-    usize out_width  = (out_height - pooling_height) / stride + 1;
+    usize out_width  = (out_height - pooling_width) / stride + 1;
 
     Error err = ERROR_OK;
     for (usize n = 0; n < batch_size; n++) {
@@ -106,7 +106,7 @@ static Error pooling2d_avg_(Tensor *output, Pooling2D *pooling2d_layer, const Te
     usize stride  = pooling2d_layer->stride;
 
     usize out_height = (in_height - pooling_height) / stride + 1;
-    usize out_width  = (out_height - pooling_height) / stride + 1;
+    usize out_width  = (out_height - pooling_width) / stride + 1;
 
     Error err = ERROR_OK;
     for (usize n = 0; n < batch_size; n++) {
@@ -160,7 +160,7 @@ static Error pooling2d_min_(Tensor *output, Pooling2D *pooling2d_layer, const Te
     usize stride  = pooling2d_layer->stride;
 
     usize out_height = (in_height - pooling_height) / stride + 1;
-    usize out_width  = (out_height - pooling_height) / stride + 1;
+    usize out_width  = (out_height - pooling_width) / stride + 1;
 
     Error err = ERROR_OK;
     for (usize n = 0; n < batch_size; n++) {
