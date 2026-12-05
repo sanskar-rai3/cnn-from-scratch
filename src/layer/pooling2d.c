@@ -20,13 +20,7 @@
 #include "layer/pooling2d.h"
 #include "error.h"
 
-#include <limits.h>
-
-#define CNN_SSIZE_MAX ((ssize_t)(SIZE_MAX >> 1))
-#define CNN_SSIZE_MIN (-CNN_SSIZE_MAX - 1)
-
-#define NEG_INF CNN_SSIZE_MIN
-#define POS_INF CNN_SSIZE_MAX
+#include <math.h>
 
 Error pooling2d_init(Pooling2D *pooling2d_layer, const Pooling2DConfig *config) {
     if (!pooling2d_layer || !config)
@@ -66,7 +60,7 @@ static Error pooling2d_max_(Tensor *output, Pooling2D *pooling2d_layer, const Te
             for (usize i = 0; i < out_height; i++) {
                 for (usize j = 0; j < out_width; j++) {
 
-                    float max_value = NEG_INF;
+                    float max_value = -INFINITY;
 
                     for (usize u = 0; u < pooling_height; u++) {
                         for (usize v = 0; v < pooling_width; v++) {
@@ -174,7 +168,7 @@ static Error pooling2d_min_(Tensor *output, Pooling2D *pooling2d_layer, const Te
             for (usize i = 0; i < out_height; i++) {
                 for (usize j = 0; j < out_width; j++) {
 
-                    float min_value = POS_INF;
+                    float min_value = INFINITY;
 
                     for (usize u = 0; u < pooling_height; u++) {
                         for (usize v = 0; v < pooling_width; v++) {
