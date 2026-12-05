@@ -18,7 +18,6 @@
  */
 
 #include "layer/conv2d.h"
-#include "error.h"
 
 Error conv2d_init(Conv2D *conv2d_layer, const Conv2DConfig *config) {
     if (!conv2d_layer || !config)

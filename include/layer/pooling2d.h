@@ -21,7 +21,6 @@
 #define POOLING2D_H
 
 #include "common.h"
-#include "error.h"
 #include "tensor.h"
 
 typedef enum {

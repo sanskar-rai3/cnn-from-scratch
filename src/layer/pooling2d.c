@@ -18,7 +18,6 @@
  */
 
 #include "layer/pooling2d.h"
-#include "error.h"
 
 #include <math.h>
 
