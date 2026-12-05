@@ -20,6 +20,14 @@
 #include "layer/pooling2d.h"
 #include "error.h"
 
+#include <limits.h>
+
+#define CNN_SSIZE_MAX ((ssize_t)(SIZE_MAX >> 1))
+#define CNN_SSIZE_MIN (-SSIZE_MAX - 1)
+
+#define NEG_INF CNN_SSIZE_MIN
+#define POS_INF CNN_SSIZE_MAX
+
 Error pooling2d_init(Pooling2D *pooling2d_layer, const Pooling2DConfig *config) {
     if (!pooling2d_layer || !config)
         return ERROR_INVALID_ARG;
@@ -61,11 +69,11 @@ Error pooling2d_forward(Tensor *output, Pooling2D *pooling2d_layer, const Tensor
             break;
             
         case POOLING2D_AVG:     
-            pooling2d_min_(output, input);
+            pooling2d_avg_(output, input);
             break;
             
         case POOLING2D_MIN:     
-            pooling2d_avg_(output, input);
+            pooling2d_min_(output, input);
             break;
             
         default:
