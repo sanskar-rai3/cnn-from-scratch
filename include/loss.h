@@ -28,6 +28,6 @@ typedef enum {
     LOSS_CROSS_ENTROPY
 } LossType;
 
-Error loss_forward(float *ret, const Tensor *prediction, const Tensor *target, LossType type);
+Error loss_forward(f32 *ret, const Tensor *prediction, const Tensor *target, LossType type);
 
 #endif /* LOSS_H */
