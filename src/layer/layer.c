@@ -18,6 +18,7 @@
  */
 
 #include "layer/layer.h"
+#include "activation.h"
 #include "layer/dense.h"
 #include "layer/pooling2d.h"
 
@@ -115,6 +116,10 @@ Error layer_forward(Tensor *output, Layer *layer, const Tensor *input) {
         default:
             return ERROR_UNKNOWN_TYPE;
     };
+    
+    err = activation_forward(output, layer->activation_type);
+    if (err != ERROR_OK)
+        return err;
 
     return ERROR_OK;
 }
