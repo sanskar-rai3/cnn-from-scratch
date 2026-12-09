@@ -117,7 +117,7 @@ Error layer_forward(Tensor *output, Layer *layer, const Tensor *input) {
             return ERROR_UNKNOWN_TYPE;
     };
     
-    err = activation_forward(output, layer->activation_type);
+    err = activation_forward(output, output, layer->activation_type);
     if (err != ERROR_OK)
         return err;
 

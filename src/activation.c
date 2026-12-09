@@ -23,68 +23,68 @@
 
 static const f32 LEAKY_RELU_ALPHA = 0.01f;
 
-static void relu_(Tensor *t) {
-    for (usize i = 0; i < t->size; i++) {
-        if (t->data[i] < 0.0f) t->data[i] = 0.0f;
+static void relu_(Tensor *output, const Tensor *input) {
+    for (usize i = 0; i < input->size; i++) {
+        output->data[i] = input->data[i] < 0.0f ? 0.0f : input->data[i];
     }
 }
 
-static void leaky_relu_(Tensor *t) {
-    for (usize i = 0; i < t->size; i++) {
-        if (t->data[i] < 0.0f) t->data[i] *= LEAKY_RELU_ALPHA;
+static void leaky_relu_(Tensor *output, const Tensor *input) {
+    for (usize i = 0; i < input->size; i++) {
+        output->data[i] = input->data[i] < 0.0f ? LEAKY_RELU_ALPHA * input->data[i] : input->data[i];
     }
 }
 
-static void tanh_(Tensor *t) {
-    for (usize i = 0; i < t->size; i++) {
-        t->data[i] = tanf(t->data[i]);
+static void tanh_(Tensor *output, const Tensor *input) {
+    for (usize i = 0; i < input->size; i++) {
+        output->data[i] = tanf(input->data[i]);
     }
 }
 
-static void sigmoid_(Tensor *t) {
-    for (usize i = 0; i < t->size; i++) {
-        t->data[i] = 1 / (1 + expf(-(t->data[i])));
+static void sigmoid_(Tensor *output, const Tensor *input) {
+    for (usize i = 0; i < input->size; i++) {
+        output->data[i] = 1 / (1 + expf(-(input->data[i])));
     }
 }
 
-static void softmax_(Tensor *t) {
+static void softmax_(Tensor *output, const Tensor *input) {
     f32 sum = 0;
-    for (usize i = 0; i < t->size; i++) {
-        t->data[i] = expf(t->data[i]);
+    for (usize i = 0; i < input->size; i++) {
+        output->data[i] = expf(input->data[i]);
 
-        sum += t->data[i];
+        sum += input->data[i];
     }
 
     f32 inv_sum = 1.0f / (sum + 1e-7f); // Avoid div by zero
 
-    for (usize i = 0; i < t->size; i++) {
-        t->data[i] *= inv_sum;
+    for (usize i = 0; i < input->size; i++) {
+        output->data[i] *= inv_sum;
     }
 }
 
-Error activation_forward(Tensor *t, ActivationType type) {
-    if (!t)
+Error activation_forward(Tensor *output, const Tensor *input, ActivationType type) {
+    if (!input || !output)
         return ERROR_INVALID_ARG;
 
     switch (type) {
         case ACT_RELU:
-            relu_(t);
+            relu_(output, input);
             break;
 
         case ACT_LEAKY_RELU:
-            leaky_relu_(t);
+            leaky_relu_(output, input);
             break;
 
         case ACT_TANH:
-            tanh_(t);
+            tanh_(output, input);
             break;
 
         case ACT_SIGMOID:
-            sigmoid_(t);
+            sigmoid_(output, input);
             break;
 
         case ACT_SOFTMAX:
-            softmax_(t);
+            softmax_(output, input);
             break;
 
         case ACT_NONE:
