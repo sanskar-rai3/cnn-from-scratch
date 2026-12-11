@@ -465,23 +465,95 @@ void tensor_print_shape(const Tensor *t) {
     printf(", size = %zu)\n", t->size);
 }
 
+#define TENSOR_PRINT_MAX_ITEMS 15
+#define TENSOR_PRINT_PRECISION 3
+
+static void print_indent_(usize depth) {
+    for (usize i = 0; i < depth; i++)
+        printf("  ");
+}
+
+static void print_limits_(usize count, usize *head, usize *tail) {
+    if (count > TENSOR_PRINT_MAX_ITEMS) {
+        *head = (TENSOR_PRINT_MAX_ITEMS + 1) / 2;
+        *tail = TENSOR_PRINT_MAX_ITEMS / 2;
+    } else {
+        *head = count;
+        *tail = 0;
+    }
+}
+
+static void print_vector_(const Tensor *t, usize offset) {
+    usize dim    = t->rank - 1;
+    usize count  = t->shape[dim];
+    usize stride = t->strides[dim];
+    usize head, tail;
+    print_limits_(count, &head, &tail);
+
+    printf("[");
+    for (usize i = 0; i < head; i++) {
+        if (i > 0) printf(", ");
+        printf("%.*f", TENSOR_PRINT_PRECISION, t->data[offset + i * stride]);
+    }
+    if (tail > 0) {
+        printf(", ...");
+        for (usize i = count - tail; i < count; i++)
+            printf(", %.*f", TENSOR_PRINT_PRECISION, t->data[offset + i * stride]);
+    }
+    printf("]");
+}
+
+static void tensor_print_recursive_(const Tensor *t, usize dim, usize offset, usize depth) {
+    if (dim == t->rank - 1) {
+        print_vector_(t, offset);
+        return;
+    }
+
+    usize count = t->shape[dim];
+    usize head, tail;
+    print_limits_(count, &head, &tail);
+
+    printf("[\n");
+
+    for (usize i = 0; i < head; i++) {
+        print_indent_(depth + 1);
+        tensor_print_recursive_(t, dim + 1, offset + i * t->strides[dim], depth + 1);
+        if (i < head - 1 || tail > 0) printf(",");
+        printf("\n");
+    }
+
+    if (tail > 0) {
+        printf("\n");
+        print_indent_(depth + 1);
+        printf("...,\n\n");
+        for (usize i = count - tail; i < count; i++) {
+            print_indent_(depth + 1);
+            tensor_print_recursive_(t, dim + 1, offset + i * t->strides[dim], depth + 1);
+            if (i < count - 1) printf(",");
+            printf("\n");
+        }
+    }
+
+    print_indent_(depth);
+    printf("]");
+}
+
 void tensor_print(const Tensor *t) {
     printf("Tensor {\n");
     printf("  rank: %zu\n", t->rank);
-    printf("  shape: ");
-    printf("[");
-    
+    printf("  shape: [");
     for (usize i = 0; i < t->rank; i++) {
-        if (i > 0)
-            printf(", ");
-    
+        if (i > 0) printf(", ");
         printf("%zu", t->shape[i]);
     }
-    
     printf("]\n");
     printf("  size: %zu\n", t->size);
-    printf("  data:");
-    
-    printf("}");
-    
+    printf("  data:\n  ");
+
+    if (t->rank == 0)
+        printf("%.*f", TENSOR_PRINT_PRECISION, t->data[0]);   // for scalar
+    else
+        tensor_print_recursive_(t, 0, 0, 1);
+
+    printf("\n}\n");
 }
