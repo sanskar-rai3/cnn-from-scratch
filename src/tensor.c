@@ -21,6 +21,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 #include <time.h>
 #include <math.h>
 
@@ -447,4 +448,40 @@ Error tensor_reshape(Tensor *t, usize rank, const usize *shape) {
     t->rank = rank;
 
     return ERROR_OK;
+}
+
+void tensor_print_shape(const Tensor *t) {
+    printf("Tensor(shape = ");
+    printf("[");
+    
+    for (usize i = 0; i < t->rank; i++) {
+        if (i > 0)
+            printf(", ");
+    
+        printf("%zu", t->shape[i]);
+    }
+    
+    printf("]");
+    printf(", size = %zu)\n", t->size);
+}
+
+void tensor_print(const Tensor *t) {
+    printf("Tensor {\n");
+    printf("  rank: %zu\n", t->rank);
+    printf("  shape: ");
+    printf("[");
+    
+    for (usize i = 0; i < t->rank; i++) {
+        if (i > 0)
+            printf(", ");
+    
+        printf("%zu", t->shape[i]);
+    }
+    
+    printf("]\n");
+    printf("  size: %zu\n", t->size);
+    printf("  data:");
+    
+    printf("}");
+    
 }

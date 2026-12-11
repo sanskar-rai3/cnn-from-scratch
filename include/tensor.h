@@ -59,4 +59,7 @@ Error tensor_xavier_uniform(Tensor *t, usize fan_in, usize fan_out);
 Error tensor_flatten(Tensor *t);
 Error tensor_reshape(Tensor *t, usize rank, const usize *shape);
 
+void tensor_print_shape(const Tensor *tensor);
+void tensor_print(const Tensor *t);
+
 #endif /* TENSOR_H */
